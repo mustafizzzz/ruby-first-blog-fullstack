@@ -1,0 +1,35 @@
+<% if @blog.errors.any? %>
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div class="toast text-bg-danger show" role="alert" aria-live="assertive" aria-atomic="true" data-bs-delay="5000">
+      <div class="toast-header w-full justify-content-between">
+        <strong><%= pluralize(@blog.errors.count, "error") %> prevented blog Edition:</strong>
+        <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+      <div class="toast-body">
+        <ul class="mb-0">
+          <% @blog.errors.full_messages.each do |msg| %>
+            <li><%= msg %></li>
+          <% end %>
+        </ul>
+      </div>
+    </div>
+  </div>
+<% end %>
+<div class="container mt-5">
+  <h2 class="mb-4">Edit Blog</h2>
+  <%= form_with model:@blog, local:true do |form|%>
+    <div class="mb-3">
+      <%= form.label :title %>
+      <%= form.text_field :title, class: "form-control", placeholder: "Edit title" %>
+    </div>
+    <div class="mb-3">
+      <%= form.label :body %>
+      <%= form.text_area :body, class: "form-control",rows: 6, placeholder: "Edit body" %>
+    </div>
+    <div class="mb-3">
+      <%= form.label :category %>
+      <%= form.text_field :category, class: "form-control", placeholder: "Write your content..." %>
+    </div>
+    <%= form.submit "Update Blog", class: "btn btn-success" %>
+  <% end %>
+</div>

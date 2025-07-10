@@ -1,0 +1,21 @@
+<div class="container mt-4">
+  <div class="card shadow-sm border border-secondary">
+    <div class="card-body">
+      <h2 class="card-title mb-3"><%= @blog.title %></h2>
+      <p class="text-muted">
+        By <span class="badge text-bg-success"><%= @blog.user.name%>
+        </span>
+        || <small class="text-muted"><span class="badge text-bg-info"><%= @blog.category %></span></small>
+        || <%= time_ago_in_words(@blog.created_at)%> ago
+      </p>
+      <hr>
+      <p class="card-text"><%= simple_format(@blog.body) %></p>
+    </div>
+    <% if current_user == @blog.user %>
+      <div class="card-footer bg-white d-flex justify-content-end gap-2">
+        <%= link_to "Edit", edit_blog_path(@blog), class: "btn btn-outline-secondary btn-sm" %>
+        <%= link_to "Delete", blog_path(@blog), method: :delete,  data: { turbo_method: :delete }, class: "btn btn-outline-danger btn-sm" %>
+      </div>
+    <% end %>
+  </div>
+</div>

@@ -1,0 +1,27 @@
+<h1 class="mb-4 text-center">Recent Blogs</h1>
+<% if @blogs.empty? %>
+  <p class="text-center text-muted">No blogs have been posted yet.</p>
+<% end %>
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+  <% @blogs.each do |blog| %>
+    <div class="col">
+      <div class="card h-100 shadow-sm border border-secondary">
+        <div class="card-body">
+          <div class="card-title">
+            <%= blog.title%>
+            <p class="card-text text-truncate">
+              <%= simple_format(blog.body)%>
+            </p>
+          </div>
+          <div class="card-footer bg-transparent d-flex justify-content-between align-items-center">
+            <div class="blog-info">
+              <small class="text-muted">By <span class="badge text-bg-success"><%= blog.user.name %></span></small>
+              <small class="text-muted"><span class="badge text-bg-info"><%= blog.category %></span></small>
+            </div>
+            <%= link_to "Read More", blog_path(blog), class: "btn btn-outline-primary btn-sm" %>
+          </div>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>
